@@ -22,6 +22,8 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest"]
+coreml = ["coremltools==9.0", "torch==2.7.0", "torchvision==0.22.0", "numpy<2.4"]
+experiment = ["copisteria[coreml]", "verovio==6.4.1", "cairosvg==2.9.1", "fonttools>=4,<5"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

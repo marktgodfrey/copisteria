@@ -83,6 +83,19 @@ def read(dets: list[dict], width: float, height: float, model: EvidenceNet, devi
     if not model.feat_dim:
         cands = feats = None
     L = front.build(dets, width, height, image=image, cands=cands, cuts=cuts)
+    return read_layout(L, model, device=device, attention=attention, feats=feats)
+
+
+@torch.no_grad()
+def read_layout(L: front.Layout, model: EvidenceNet, device="cpu", attention: bool = True,
+                feats=None) -> Reading:
+    """Read symbols on an already assigned layout without rebuilding its geometry.
+
+    This also supports experiments that append observations to existing
+    staff-bars. Symbol indices, staff assignments and bar columns stay fixed.
+    """
+    if not model.feat_dim:
+        feats = None
     a = features.page_arrays(L, feats)
     keys = TOKEN_KEYS + (("feat", "cand") if feats is not None else ())
     n_sys = len(L.systems)

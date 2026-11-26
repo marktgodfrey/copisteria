@@ -469,12 +469,31 @@ def _decode_alters(rd: Reading, syms: list, events: list[Event], sp: float) -> N
 
 def _voices(events: list[Event], sp: float, single_staff_part: bool = True,
             bar_len: Fraction | None = None, score: list | None = None) -> dict[int, list[Event]]:
-    """Events per voice, in time order. A chord member (chord head > 0.5) joins the root nearest it in x within
-    1.5 staff spaces in its voice (a root is a note the model did not call a member); without one it stands alone."""
+    """Events per voice, in time order. Aligned heads with matching confident onsets
+    and written values recover missed chord flags. Members then join the nearest
+    root within 1.5 staff spaces in their voice; without one they stand alone."""
     vs: dict[int, list[Event]] = {}
     for e in sorted(events, key=lambda e: e.x):
         vs.setdefault(e.voice, []).append(e)
     for v, evs in list(vs.items()):
+        # A missed chord flag must not turn vertically aligned simultaneous heads
+        # into successive notes. Otherwise strict rhythm decoding pushes the
+        # second head forward and bar clipping can discard the actual melody.
+        # Require independent agreement in timing, geometry and written value;
+        # separate voices and unison detections remain separate.
+        timed_roots = []
+        for e in evs:
+            if (e.kind != "note" or e.grace != "none" or e.chord or e.onset is None
+                    or e.onset_p < ONSET_P):
+                continue
+            near = [r for r in timed_roots if abs(r.x - e.x) <= 0.35 * sp
+                    and round(r.onset * 48) == round(e.onset * 48)
+                    and (r.typ, r.dots, r.tup) == (e.typ, e.dots, e.tup)
+                    and (r.step, r.octave, r.alter) != (e.step, e.octave, e.alter)]
+            if near:
+                e.chord = True
+            else:
+                timed_roots.append(e)
         roots = [e for e in evs if e.kind == "note" and e.grace == "none" and not e.chord]
         members: dict[int, list[Event]] = {}
         order = []
@@ -1245,8 +1264,15 @@ def _part_names(rd: Reading, plans: list, texts: list, place: list) -> list[str 
     return names
 
 
-def write(rd: Reading, texts: list[dict] | None = None, title: str | None = None, image=None) -> str:
-    """``image``: the page (PIL image or grey array), for what is read off the ink here (dashes after words)."""
+def write(rd: Reading, texts: list[dict] | None = None, title: str | None = None, image=None,
+          *, bar_transform=None) -> str:
+    """Write a reading, optionally selecting experimental bars before attachments.
+
+    ``bar_transform(built, opening_meter)`` returns ``(built, column_lengths)``;
+    a None length list retains normal column voting. Selection runs before ties,
+    beams and slurs are attached, so their references describe selected events.
+    ``image`` supplies source pixels for image-derived attachments.
+    """
     L = rd.layout
     plans = _plan_parts(rd)
     texts = texts or []
@@ -1338,7 +1364,16 @@ def write(rd: Reading, texts: list[dict] | None = None, title: str | None = None
             built.append(measures)
         return built, all_durs, fit
 
-    built, all_durs, _ = build(_page_meter(rd, build))
+    opening_meter = _page_meter(rd, build)
+    built, all_durs, _ = build(opening_meter)
+    selected_bar_ends = None
+    if bar_transform is not None:
+        built, selected_bar_ends = bar_transform(built, opening_meter)
+        for measures in built:
+            for measure in measures:
+                for staff in measure['staves']:
+                    if staff is not None:
+                        all_durs.update(e.dur for vs in staff['voices'].values() for e in vs)
 
     # ties: a tied note's partner is the next note of its voice with the same step and octave (this bar or next);
     # the page then has to agree (_drawn_ties)
@@ -1384,7 +1419,7 @@ def write(rd: Reading, texts: list[dict] | None = None, title: str | None = None
     _attach(rd, built, plans, texts, place, mask)
 
     # each bar column is as long as most staves make it; a voice running past that is cut there
-    bar_ends = _column_lengths(built)
+    bar_ends = _column_lengths(built) if selected_bar_ends is None else selected_bar_ends
     for measures in built:
         for m_i, m in enumerate(measures):
             for st in m["staves"]:

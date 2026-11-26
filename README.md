@@ -1,5 +1,11 @@
 # copisteria
 
+Local experiment: [Core ML export, on-device Swift analysis and Sacred Harp engraving](docs/IOS_EXPERIMENT.md).
+
+The Python CoreML reader defaults to CPU+GPU on macOS. Use
+`--compute-units CPU_ONLY` for a CPU baseline; see the
+[compute-policy benchmark and parity checks](docs/COREML_COMPUTE_BENCHMARK.md).
+
 <p>
   <a href="https://huggingface.co/collections/kobimusic/copista-6ac3033f1a779b0c63ad41a9"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-md-dark.svg">

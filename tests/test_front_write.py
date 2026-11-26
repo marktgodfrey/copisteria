@@ -180,6 +180,49 @@ def test_lone_member_stands_alone_and_tuplets_close():
     assert a.dur == Fraction(1, 3)
 
 
+def test_confident_laterally_aligned_same_onset_heads_recover_a_missed_chord():
+    E = write.Event
+    e_whole = E(x=278.35, kind="note", typ="whole", step="E", onset=0, onset_p=0.9998, dist=_dist(0, 1.0))
+    g_whole = E(x=278.55, kind="note", typ="whole", step="G", onset=0, onset_p=0.9999, dist=_dist(0, 1.0))
+    e_half = E(x=321.70, kind="note", typ="half", step="E", onset=4, onset_p=0.9998, dist=_dist(4, 1.0))
+    c_half = E(x=321.55, kind="note", typ="half", step="C", octave=5, chord=True,
+               onset=4, onset_p=0.9999, dist=_dist(4, 1.0))
+
+    voices = write._voices([e_whole, g_whole, e_half, c_half], sp=7.1, bar_len=Fraction(6))
+    notes = [e for e in voices[1] if e.kind == "note"]
+    assert write._chop(voices[1], Fraction(6)) is voices[1]
+
+    assert [(e.step, e.octave, e.typ, e.dur, e.onset, e.chord) for e in notes] == [
+        ("E", 4, "whole", Fraction(4), 0, False),
+        ("G", 4, "whole", Fraction(4), 0, True),
+        ("E", 4, "half", Fraction(2), 4, False),
+        ("C", 5, "half", Fraction(2), 4, True),
+    ]
+
+
+def test_missed_chord_recovery_requires_matching_confident_heads():
+    E = write.Event
+
+    def pair(*, second_x=10.2, second_onset=0, second_onset_p=0.99, second_voice=1,
+             second_type="whole", second_step="G"):
+        return [E(x=10, kind="note", typ="whole", step="E", onset=0, onset_p=0.99),
+                E(x=second_x, kind="note", typ=second_type, step=second_step, onset=second_onset,
+                  onset_p=second_onset_p, voice=second_voice)]
+
+    cases = [
+        pair(second_onset=Fraction(1, 2)),      # different onset
+        pair(second_x=13),                      # too far laterally (0.35 staff spaces)
+        pair(second_voice=2),                   # another voice
+        pair(second_onset_p=0.59),              # onset is not confident
+        pair(second_type="half"),               # different duration
+        pair(second_step="E"),                  # same pitch is a duplicate, not a chord
+    ]
+    for events in cases:
+        voices = write._voices(events, sp=7.1, bar_len=Fraction(6))
+        notes = [e for voice in voices.values() for e in voice if e.kind == "note"]
+        assert not any(e.chord for e in notes), [(e.voice, e.step, e.onset, e.chord) for e in notes]
+
+
 def _staff_bar(*voices, meter="3/4"):
     return {"voices": dict(enumerate(voices, 1)), "marks": {"meter": False, "right": None},
             "state": {"time": meter}}

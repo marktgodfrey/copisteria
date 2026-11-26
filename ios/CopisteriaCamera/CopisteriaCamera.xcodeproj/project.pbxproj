@@ -1,0 +1,462 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 71;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000011 /* ImageCropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000014 /* ImageCropView.swift */; };
+		A10000000000000000000001 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* App.swift */; };
+		A10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* ContentView.swift */; };
+		A10000000000000000000003 /* ScanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* ScanViewModel.swift */; };
+		A10000000000000000000004 /* DocumentCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* DocumentCamera.swift */; };
+		A10000000000000000000005 /* ScanOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* ScanOverlay.swift */; };
+		A10000000000000000000006 /* DetectorBackbone.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* DetectorBackbone.mlpackage */; };
+		A10000000000000000000007 /* DetectorVerifier.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* DetectorVerifier.mlpackage */; };
+		A10000000000000000000008 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* manifest.json */; };
+		A10000000000000000000009 /* SamplePage.jpg in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* SamplePage.jpg */; };
+		A1000000000000000000000A /* CameraSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000C /* CameraSmokeTests.swift */; };
+		A1000000000000000000000B /* CopisteriaNative in Frameworks */ = {isa = PBXBuildFile; productRef = B1000000000000000000000B /* CopisteriaNative */; };
+		A1000000000000000000000C /* SacredHarpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000F /* SacredHarpView.swift */; };
+		A1000000000000000000000D /* Evidence.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000010 /* Evidence.mlpackage */; };
+		A1000000000000000000000E /* SheetMusicUI in Frameworks */ = {isa = PBXBuildFile; productRef = B10000000000000000000011 /* SheetMusicUI */; };
+		A1000000000000000000000F /* SheetMusicMusicXML in Frameworks */ = {isa = PBXBuildFile; productRef = B10000000000000000000012 /* SheetMusicMusicXML */; };
+		A10000000000000000000010 /* SacredHarpLyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000013 /* SacredHarpLyrics.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E20000000000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E10000000000000000000002 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000000000000000000001;
+			remoteInfo = CopisteriaCamera;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000014 /* ImageCropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCropView.swift; sourceTree = "<group>"; };
+		B10000000000000000000001 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* ScanViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanViewModel.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* DocumentCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentCamera.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* ScanOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanOverlay.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* DetectorBackbone.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; name = DetectorBackbone.mlpackage; path = ../../out/coreml/DetectorBackbone.mlpackage; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000007 /* DetectorVerifier.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; name = DetectorVerifier.mlpackage; path = ../../out/coreml/DetectorVerifier.mlpackage; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000008 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../out/coreml/manifest.json; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000009 /* SamplePage.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = SamplePage.jpg; path = Resources/SamplePage.jpg; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000000A /* CopisteriaCamera/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = CopisteriaCamera/Info.plist; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000000C /* CameraSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraSmokeTests.swift; sourceTree = "<group>"; };
+		B1000000000000000000000D /* CopisteriaCameraUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CopisteriaCameraUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1000000000000000000000E /* CopisteriaNative.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CopisteriaNative.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1000000000000000000000F /* SacredHarpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SacredHarpView.swift; sourceTree = "<group>"; };
+		B10000000000000000000010 /* Evidence.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; name = Evidence.mlpackage; path = ../../out/coreml/Evidence.mlpackage; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000013 /* SacredHarpLyrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SacredHarpLyrics.swift; sourceTree = "<group>"; };
+		D20000000000000000000007 /* CopisteriaCamera.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CopisteriaCamera.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000B /* CopisteriaNative in Frameworks */,
+				A1000000000000000000000E /* SheetMusicUI in Frameworks */,
+				A1000000000000000000000F /* SheetMusicMusicXML in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D20000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				D20000000000000000000002 /* CopisteriaCamera */,
+				D20000000000000000000003 /* Products */,
+				D20000000000000000000004 /* Frameworks */,
+				D20000000000000000000005 /* Package Products */,
+				D20000000000000000000009 /* CopisteriaCameraUITests */,
+			);
+			sourceTree = "<group>";
+		};
+		D20000000000000000000002 /* CopisteriaCamera */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000001 /* App.swift */,
+				B10000000000000000000002 /* ContentView.swift */,
+				B10000000000000000000003 /* ScanViewModel.swift */,
+				B10000000000000000000004 /* DocumentCamera.swift */,
+				B10000000000000000000005 /* ScanOverlay.swift */,
+				B10000000000000000000014 /* ImageCropView.swift */,
+				B1000000000000000000000F /* SacredHarpView.swift */,
+				B10000000000000000000013 /* SacredHarpLyrics.swift */,
+				D20000000000000000000006 /* Resources */,
+				B1000000000000000000000A /* CopisteriaCamera/Info.plist */,
+			);
+			path = CopisteriaCamera;
+			sourceTree = "<group>";
+		};
+		D20000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D20000000000000000000007 /* CopisteriaCamera.app */,
+				B1000000000000000000000D /* CopisteriaCameraUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D20000000000000000000004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D20000000000000000000005 /* Package Products */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000E /* CopisteriaNative.framework */,
+			);
+			name = "Package Products";
+			sourceTree = "<group>";
+		};
+		D20000000000000000000006 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000006 /* DetectorBackbone.mlpackage */,
+				B10000000000000000000007 /* DetectorVerifier.mlpackage */,
+				B10000000000000000000008 /* manifest.json */,
+				B10000000000000000000009 /* SamplePage.jpg */,
+				B10000000000000000000010 /* Evidence.mlpackage */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D20000000000000000000009 /* CopisteriaCameraUITests */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000C /* CameraSmokeTests.swift */,
+			);
+			path = CopisteriaCameraUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 /* CopisteriaCamera */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000000000000000000002 /* Build configuration list for PBXNativeTarget "CopisteriaCamera" */;
+			buildPhases = (
+				C10000000000000000000002 /* Sources */,
+				C10000000000000000000003 /* Resources */,
+				C10000000000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CopisteriaCamera;
+			packageProductDependencies = (
+				B1000000000000000000000B /* CopisteriaNative */,
+				B10000000000000000000011 /* SheetMusicUI */,
+				B10000000000000000000012 /* SheetMusicMusicXML */,
+			);
+			productName = CopisteriaCamera;
+			productReference = D20000000000000000000007 /* CopisteriaCamera.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E10000000000000000000003 /* CopisteriaCameraUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000000000000000000003 /* Build configuration list for PBXNativeTarget "CopisteriaCameraUITests" */;
+			buildPhases = (
+				C10000000000000000000005 /* Sources */,
+				C10000000000000000000006 /* Resources */,
+				C10000000000000000000004 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E20000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = CopisteriaCameraUITests;
+			productName = CopisteriaCameraUITests;
+			productReference = B1000000000000000000000D /* CopisteriaCameraUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E10000000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E10000000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					E10000000000000000000003 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = F10000000000000000000001 /* Build configuration list for PBXProject "CopisteriaCamera" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D20000000000000000000001;
+			packageReferences = (
+				F20000000000000000000001 /* XCLocalSwiftPackageReference "../CopisteriaNative" */,
+				F20000000000000000000002 /* XCRemoteSwiftPackageReference "swift-sheet-music" */,
+			);
+			productRefGroup = D20000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000000000000000000001 /* CopisteriaCamera */,
+				E10000000000000000000003 /* CopisteriaCameraUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C10000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000008 /* manifest.json in Resources */,
+				A10000000000000000000009 /* SamplePage.jpg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C10000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* App.swift in Sources */,
+				A10000000000000000000002 /* ContentView.swift in Sources */,
+				A10000000000000000000003 /* ScanViewModel.swift in Sources */,
+				A10000000000000000000004 /* DocumentCamera.swift in Sources */,
+				A10000000000000000000005 /* ScanOverlay.swift in Sources */,
+				A10000000000000000000011 /* ImageCropView.swift in Sources */,
+				A10000000000000000000006 /* DetectorBackbone.mlpackage in Sources */,
+				A10000000000000000000007 /* DetectorVerifier.mlpackage in Sources */,
+				A1000000000000000000000C /* SacredHarpView.swift in Sources */,
+				A1000000000000000000000D /* Evidence.mlpackage in Sources */,
+				A10000000000000000000010 /* SacredHarpLyrics.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000A /* CameraSmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E20000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000000000000000000001 /* CopisteriaCamera */;
+			targetProxy = E20000000000000000000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F30000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		F30000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		F30000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COREML_CODEGEN_LANGUAGE = None;
+				DEVELOPMENT_TEAM = P8KRNK4YE7;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CopisteriaCamera/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.copisteria.CameraTest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F30000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COREML_CODEGEN_LANGUAGE = None;
+				DEVELOPMENT_TEAM = P8KRNK4YE7;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CopisteriaCamera/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.copisteria.CameraTest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F30000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.copisteria.CameraTestUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CopisteriaCamera;
+			};
+			name = Debug;
+		};
+		F30000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.copisteria.CameraTestUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CopisteriaCamera;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10000000000000000000001 /* Build configuration list for PBXProject "CopisteriaCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F30000000000000000000001 /* Debug */,
+				F30000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10000000000000000000002 /* Build configuration list for PBXNativeTarget "CopisteriaCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F30000000000000000000003 /* Debug */,
+				F30000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10000000000000000000003 /* Build configuration list for PBXNativeTarget "CopisteriaCameraUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F30000000000000000000005 /* Debug */,
+				F30000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		F20000000000000000000001 /* XCLocalSwiftPackageReference "../CopisteriaNative" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../CopisteriaNative;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F20000000000000000000002 /* XCRemoteSwiftPackageReference "swift-sheet-music" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/jiyimeta/swift-sheet-music.git";
+			requirement = {kind = revision; revision = 30343c042b8f4a886697f406c65250b5b726ce2d; };
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B10000000000000000000011 /* SheetMusicUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F20000000000000000000002 /* XCRemoteSwiftPackageReference "swift-sheet-music" */;
+			productName = SheetMusicUI;
+		};
+		B10000000000000000000012 /* SheetMusicMusicXML */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F20000000000000000000002 /* XCRemoteSwiftPackageReference "swift-sheet-music" */;
+			productName = SheetMusicMusicXML;
+		};
+		B1000000000000000000000B /* CopisteriaNative */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F20000000000000000000001 /* XCLocalSwiftPackageReference "../CopisteriaNative" */;
+			productName = CopisteriaNative;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E10000000000000000000002 /* Project object */;
+}
